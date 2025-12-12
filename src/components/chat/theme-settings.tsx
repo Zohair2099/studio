@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -15,6 +15,7 @@ import { useTheme, type Theme } from '@/hooks/use-theme';
 import { Settings } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Check } from 'lucide-react';
+import { Skeleton } from '@/components/ui/skeleton';
 
 interface ThemeSettingsProps {
     open: boolean;
@@ -23,6 +24,15 @@ interface ThemeSettingsProps {
 
 export function ThemeSettings({ open, onOpenChange }: ThemeSettingsProps) {
   const { theme, setTheme, themes } = useTheme();
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  if (!isClient) {
+    return <Skeleton className="h-10 w-10" />;
+  }
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
