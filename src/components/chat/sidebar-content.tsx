@@ -12,7 +12,7 @@ import { MessageSquarePlus, Cat, Settings } from 'lucide-react';
 import type { Chat } from '@/lib/types';
 import { formatDistanceToNow } from 'date-fns';
 import { ThemeSettings } from './theme-settings';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 interface SidebarContentProps {
   chats: Chat[];
@@ -24,6 +24,11 @@ interface SidebarContentProps {
 export function SidebarContent({ chats, activeChatId, onNewChat, onSelectChat }: SidebarContentProps) {
   const sortedChats = [...chats].sort((a, b) => b.createdAt - a.createdAt);
   const [isThemeSettingsOpen, setIsThemeSettingsOpen] = useState(false);
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   return (
     <>
@@ -43,7 +48,7 @@ export function SidebarContent({ chats, activeChatId, onNewChat, onSelectChat }:
       </SidebarHeader>
       <UiSidebarContent>
         <SidebarMenu>
-          {sortedChats.map(chat => (
+          {isClient && sortedChats.map(chat => (
             <SidebarMenuItem key={chat.id}>
               <SidebarMenuButton
                 onClick={() => onSelectChat(chat.id)}
